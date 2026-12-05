@@ -35,7 +35,7 @@ start_worker() {
     go) MSYS_NO_PATHCONV=1 docker run -d --name polyglot-worker --network "$NET" \
           -v "$(native "$ROOT"):/repo" -v polyglot-gomod:/go/pkg/mod -w /repo/examples/laravel-go-identity \
           "${WORKER_ENV[@]}" golang:1.27 \
-          sh -c 'go build -o /tmp/app . && exec /tmp/app queue:work redis --queue=identity' >/dev/null ;;
+          sh -c 'go build -buildvcs=false -o /tmp/app . && exec /tmp/app queue:work redis --queue=identity' >/dev/null ;;
     rust) MSYS_NO_PATHCONV=1 docker run -d --name polyglot-worker --network "$NET" \
           -v "$(native "$ROOT"):/repo" -v polyglot-cargo:/usr/local/cargo/registry -w /repo/examples/laravel-rust-identity \
           "${WORKER_ENV[@]}" rust:1 \
