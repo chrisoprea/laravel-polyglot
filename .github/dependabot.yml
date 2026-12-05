@@ -38,6 +38,11 @@ updates:
       interval: monthly
     commit-message:
       prefix: chore(examples)
+    # The generated contracts crate pins these through buf.gen.yaml and scripts/contracts.sh.
+    ignore:
+      - dependency-name: prost
+      - dependency-name: pbjson
+      - dependency-name: pbjson-types
     groups:
       examples-rust:
         patterns: ['*']
