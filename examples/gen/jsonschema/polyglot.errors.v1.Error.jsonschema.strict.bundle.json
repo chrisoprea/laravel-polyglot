@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "polyglot.errors.v1.Error.jsonschema.strict.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "CODE_UNSPECIFIED",
+            "CODE_CANCELLED",
+            "CODE_UNKNOWN",
+            "CODE_INVALID_ARGUMENT",
+            "CODE_DEADLINE_EXCEEDED",
+            "CODE_NOT_FOUND",
+            "CODE_ALREADY_EXISTS",
+            "CODE_PERMISSION_DENIED",
+            "CODE_RESOURCE_EXHAUSTED",
+            "CODE_FAILED_PRECONDITION",
+            "CODE_ABORTED",
+            "CODE_OUT_OF_RANGE",
+            "CODE_UNIMPLEMENTED",
+            "CODE_INTERNAL",
+            "CODE_UNAVAILABLE",
+            "CODE_DATA_LOSS",
+            "CODE_UNAUTHENTICATED"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Structured, non-sensitive details. Compared across runtimes.",
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "message": {
+          "description": "Human-readable, not compared, never contains sensitive data.",
+          "type": "string"
+        },
+        "operation": {
+          "description": "Operation identity that produced the error.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Stable domain reason, e.g. \"invoice.already_issued\". Compared across runtimes.",
+          "type": "string"
+        },
+        "retryable": {
+          "description": "Whether the caller may retry (subject to the operation's side-effect class).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "retryable",
+        "operation"
+      ],
+      "title": "Error",
+      "type": "object"
+    }
+  },
+  "$id": "polyglot.errors.v1.Error.jsonschema.strict.bundle.json",
+  "$ref": "#/$defs/polyglot.errors.v1.Error.jsonschema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

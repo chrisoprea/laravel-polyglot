@@ -1,0 +1,16 @@
+{
+  "$id": "identity.user.v1.ExportRequest.schema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "user_id": {
+      "description": "Same rules as FindRequest.user_id; unknown users fail with\n CODE_NOT_FOUND / reason \"user.not_found\".",
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "title": "Export Request",
+  "type": "object"
+}

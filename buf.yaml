@@ -1,0 +1,12 @@
+version: v2
+modules:
+  - path: proto
+  - path: examples/contracts
+lint:
+  use:
+    - STANDARD
+breaking:
+  # WIRE_JSON: protects both the binary wire format and the protojson mapping
+  # (field renames break JSON consumers, so they are breaking here).
+  use:
+    - WIRE_JSON

@@ -1,0 +1,17 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpunit.result.cache
+/.buf.gen.local.yaml
+/.capture/
+/examples/gen/rust/target/
+/examples/gen/rust/Cargo.lock
+/examples/laravel-rust-identity/target/
+/tools/readiness/readiness
+.idea/
+.vscode/
+.openidea/
+.DS_Store
+Thumbs.db
+.env
+.env.*

@@ -1,0 +1,42 @@
+{
+  "$id": "polyglot.envelope.v1.Completion.jsonschema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Outcome of an asynchronous operation, reported back to the caller.",
+  "properties": {
+    "completedAt": {
+      "$ref": "google.protobuf.Timestamp.jsonschema.strict.json"
+    },
+    "context": {
+      "$ref": "polyglot.envelope.v1.ExecutionContext.jsonschema.strict.json"
+    },
+    "contractVersion": {
+      "type": "string"
+    },
+    "error": {
+      "$ref": "polyglot.errors.v1.Error.jsonschema.strict.json"
+    },
+    "id": {
+      "description": "UUIDv7 of this completion message (dedup key on the receiving side).",
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "requestId": {
+      "description": "Envelope.id of the request being completed.",
+      "type": "string"
+    },
+    "result": {
+      "$ref": "google.protobuf.Any.jsonschema.strict.json"
+    }
+  },
+  "required": [
+    "id",
+    "requestId",
+    "operation",
+    "contractVersion"
+  ],
+  "title": "Completion",
+  "type": "object"
+}

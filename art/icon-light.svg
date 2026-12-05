@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Laravel Polyglot</title>
+  <rect width="512" height="512" fill="#F4F1EA"/>
+  <g transform="translate(64 46) scale(3.2)" fill="none" stroke-width="18" stroke-linecap="butt">
+    <path d="M46 84C74 84 80 36 114 36" stroke="#2C47E8"/>
+    <path d="M6 84H114" stroke="#15130F"/>
+  </g>
+</svg>

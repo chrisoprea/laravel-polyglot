@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "google.protobuf.Timestamp.jsonschema.strict.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "identity.user.v1.FindResponse.jsonschema.strict.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "user": {
+          "$ref": "#/$defs/identity.user.v1.User.jsonschema.strict.json"
+        }
+      },
+      "title": "Find Response",
+      "type": "object"
+    },
+    "identity.user.v1.User.jsonschema.strict.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "createdAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp.jsonschema.strict.json"
+        },
+        "email": {
+          "type": "string"
+        },
+        "emailVerifiedAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp.jsonschema.strict.json",
+          "description": "Empty when the user has no verified email."
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp.jsonschema.strict.json"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "name"
+      ],
+      "title": "User",
+      "type": "object"
+    }
+  },
+  "$id": "identity.user.v1.FindResponse.jsonschema.strict.bundle.json",
+  "$ref": "#/$defs/identity.user.v1.FindResponse.jsonschema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

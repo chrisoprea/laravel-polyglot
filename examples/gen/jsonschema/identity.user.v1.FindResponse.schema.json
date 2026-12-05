@@ -1,0 +1,12 @@
+{
+  "$id": "identity.user.v1.FindResponse.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "user": {
+      "$ref": "identity.user.v1.User.schema.json"
+    }
+  },
+  "title": "Find Response",
+  "type": "object"
+}

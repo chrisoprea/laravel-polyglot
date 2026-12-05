@@ -1,0 +1,74 @@
+{
+  "$id": "polyglot.options.v1.OperationOptions.jsonschema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "compare": {
+      "items": {
+        "$ref": "polyglot.options.v1.CompareRule.jsonschema.strict.json"
+      },
+      "type": "array"
+    },
+    "defaultTimeoutMs": {
+      "description": "Default deadline when the caller provides none.",
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "id": {
+      "description": "Stable, language-neutral identity: \"\u003cdomain\u003e.\u003cservice\u003e.\u003caction\u003e\".\n Must not encode runtime, host or transport.",
+      "type": "string"
+    },
+    "maxRequestBytes": {
+      "description": "Maximum serialized request size accepted by any implementation.",
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "mode": {
+      "enum": [
+        "EXECUTION_MODE_UNSPECIFIED",
+        "EXECUTION_MODE_SYNC",
+        "EXECUTION_MODE_ASYNC"
+      ],
+      "title": "Execution Mode",
+      "type": "string"
+    },
+    "requiredScopes": {
+      "description": "Authorization scope required at the operation boundary.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "requiresIdempotencyKey": {
+      "description": "Caller must supply an idempotency key.",
+      "type": "boolean"
+    },
+    "shadowSafe": {
+      "description": "Explicit opt-in; only meaningful with SIDE_EFFECTS_NONE or an isolated shadow target.",
+      "type": "boolean"
+    },
+    "sideEffects": {
+      "enum": [
+        "SIDE_EFFECTS_UNSPECIFIED",
+        "SIDE_EFFECTS_NONE",
+        "SIDE_EFFECTS_IDEMPOTENT",
+        "SIDE_EFFECTS_NON_IDEMPOTENT"
+      ],
+      "title": "Side Effects",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "mode",
+    "sideEffects",
+    "shadowSafe",
+    "defaultTimeoutMs",
+    "requiresIdempotencyKey",
+    "maxRequestBytes"
+  ],
+  "title": "Operation Options",
+  "type": "object"
+}

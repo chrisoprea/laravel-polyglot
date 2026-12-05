@@ -1,0 +1,21 @@
+{
+    "branches": ["main"],
+    "tagFormat": "v${version}",
+    "plugins": [
+        ["@semantic-release/commit-analyzer", {
+            "preset": "conventionalcommits"
+        }],
+        ["@semantic-release/release-notes-generator", {
+            "preset": "conventionalcommits"
+        }],
+        ["@semantic-release/changelog", {
+            "changelogFile": "CHANGELOG.md",
+            "changelogTitle": "# Changelog\n\nAll notable changes are documented in this file. This project follows [Semantic Versioning](https://semver.org)."
+        }],
+        ["@semantic-release/git", {
+            "assets": ["CHANGELOG.md"],
+            "message": "chore(release): v${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
+        }],
+        "@semantic-release/github"
+    ]
+}

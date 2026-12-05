@@ -1,0 +1,55 @@
+{
+  "$id": "polyglot.envelope.v1.ExecutionContext.jsonschema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable per-invocation metadata.\n On HTTP/gRPC it travels as headers/metadata; in queues inside Envelope.",
+  "properties": {
+    "actorToken": {
+      "description": "Short-lived signed token carrying actor and authorization claims.\n Claims are never trusted from plain fields.",
+      "type": "string"
+    },
+    "callerService": {
+      "description": "Identity of the calling service (authenticated by mTLS/service token, not by this field).",
+      "type": "string"
+    },
+    "causationId": {
+      "description": "Id of the message/invocation that caused this one (async workflows).",
+      "type": "string"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "deadline": {
+      "$ref": "google.protobuf.Timestamp.jsonschema.strict.json"
+    },
+    "idempotencyKey": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "tenantId": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "traceparent": {
+      "description": "W3C trace context header value.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "correlationId",
+    "traceparent",
+    "tenantId",
+    "callerService",
+    "actorToken",
+    "idempotencyKey",
+    "locale",
+    "timezone",
+    "causationId"
+  ],
+  "title": "Execution Context",
+  "type": "object"
+}

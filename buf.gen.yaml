@@ -1,0 +1,33 @@
+version: v2
+# Generated code is never edited by hand. Native code depends on ../gen only.
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: polyglot/gen/go
+# Plugins are pinned to a version and revision so that generation is reproducible.
+clean: false
+plugins:
+  - remote: buf.build/protocolbuffers/go:v1.36.12
+    revision: 2
+    out: examples/gen/go
+    opt: paths=source_relative
+  - remote: buf.build/connectrpc/go:v2.0.2
+    revision: 1
+    out: examples/gen/go
+    opt: paths=source_relative
+  - remote: buf.build/protocolbuffers/php:v36.2
+    revision: 1
+    out: examples/gen/php
+  - remote: buf.build/community/neoeinstein-prost:v0.5.0
+    revision: 2
+    out: examples/gen/rust/src
+    opt:
+      - compile_well_known_types
+      - extern_path=.google.protobuf=::pbjson_types
+  - remote: buf.build/community/neoeinstein-prost-serde:v0.4.0
+    revision: 1
+    out: examples/gen/rust/src
+  - remote: buf.build/bufbuild/protoschema-jsonschema:v0.6.0
+    revision: 1
+    out: examples/gen/jsonschema

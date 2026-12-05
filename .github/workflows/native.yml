@@ -1,0 +1,51 @@
+name: Native
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: Go examples and readiness
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+
+      - name: Vet and test
+        run: |
+          for module in examples/go-identity examples/laravel-go-identity examples/go-client tools/readiness; do
+            (cd "$module" && test -z "$(gofmt -l .)" && go vet ./... && go test ./...)
+          done
+
+  contract-suites:
+    name: Contract suites against Go and Rust
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, redis
+          coverage: none
+
+      - run: composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+
+      - name: Synchronous suite
+        run: scripts/test-native.sh
+
+      - name: Asynchronous suite
+        run: scripts/test-native-async.sh
+
+      - name: Native to native
+        run: scripts/test-native-direct.sh

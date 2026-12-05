@@ -1,0 +1,33 @@
+{
+  "$id": "identity.user.v1.User.schema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "$ref": "google.protobuf.Timestamp.schema.strict.json"
+    },
+    "email": {
+      "type": "string"
+    },
+    "email_verified_at": {
+      "$ref": "google.protobuf.Timestamp.schema.strict.json",
+      "description": "Empty when the user has no verified email."
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "updated_at": {
+      "$ref": "google.protobuf.Timestamp.schema.strict.json"
+    }
+  },
+  "required": [
+    "id",
+    "email",
+    "name"
+  ],
+  "title": "User",
+  "type": "object"
+}

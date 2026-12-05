@@ -1,0 +1,15 @@
+[package]
+name = "polyglot-contracts"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Generated from the contracts, do not edit."
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+prost = "0.14"
+pbjson = "0.8"
+pbjson-types = "0.8"
+serde = "1"

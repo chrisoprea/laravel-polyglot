@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+// Contract-level metadata attached to RPC methods.
+// Nothing here references a runtime or a transport.
+package polyglot.options.v1;
+
+import "google/protobuf/descriptor.proto";
+
+option php_metadata_namespace = "Polyglot\\Options\\V1\\GPBMetadata";
+option php_namespace = "Polyglot\\Options\\V1";
+
+// How an operation is executed. The transport is chosen separately.
+enum ExecutionMode {
+  EXECUTION_MODE_UNSPECIFIED = 0;
+  // Caller waits for the result.
+  EXECUTION_MODE_SYNC = 1;
+  // Caller receives a receipt; completion is reported via a completion contract.
+  EXECUTION_MODE_ASYNC = 2;
+}
+
+// What executing the operation does to the outside world.
+enum SideEffects {
+  SIDE_EFFECTS_UNSPECIFIED = 0;
+  // Pure read. Safe to retry and to shadow.
+  SIDE_EFFECTS_NONE = 1;
+  // Writes, but repeated execution with the same idempotency key has one effect.
+  SIDE_EFFECTS_IDEMPOTENT = 2;
+  // Writes; repetition may duplicate effects. Never retried or shadowed blindly.
+  SIDE_EFFECTS_NON_IDEMPOTENT = 3;
+}
+
+// Comparison rule for a field during shadow and compatibility verification.
+message CompareRule {
+  // protojson field path, e.g. "user.created_at".
+  string path = 1;
+  oneof rule {
+    // Volatile field: ignore entirely (timestamps, generated ids).
+    bool ignore = 2;
+    // Repeated field whose order is not contractually relevant.
+    bool unordered = 3;
+    // Numeric tolerance (absolute).
+    double tolerance = 4;
+  }
+}
+
+message OperationOptions {
+  // Stable, language-neutral identity: "<domain>.<service>.<action>".
+  // Must not encode runtime, host or transport.
+  string id = 1;
+  ExecutionMode mode = 2;
+  SideEffects side_effects = 3;
+  // Explicit opt-in; only meaningful with SIDE_EFFECTS_NONE or an isolated shadow target.
+  bool shadow_safe = 4;
+  // Default deadline when the caller provides none.
+  uint32 default_timeout_ms = 5;
+  // Caller must supply an idempotency key.
+  bool requires_idempotency_key = 6;
+  // Authorization scope required at the operation boundary.
+  repeated string required_scopes = 7;
+  // Maximum serialized request size accepted by any implementation.
+  uint32 max_request_bytes = 8;
+  repeated CompareRule compare = 9;
+}
+
+extend google.protobuf.MethodOptions {
+  // Field number from the range reserved for in-house extensions.
+  OperationOptions operation = 51000;
+}

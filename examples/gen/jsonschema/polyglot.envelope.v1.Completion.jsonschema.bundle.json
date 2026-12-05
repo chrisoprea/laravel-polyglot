@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "google.protobuf.Any.jsonschema.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "title": "Any",
+      "type": "object"
+    },
+    "google.protobuf.Timestamp.jsonschema.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "polyglot.envelope.v1.Completion.jsonschema.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Outcome of an asynchronous operation, reported back to the caller.",
+      "patternProperties": {
+        "^(completed_at)$": {
+          "$ref": "#/$defs/google.protobuf.Timestamp.jsonschema.json"
+        },
+        "^(contract_version)$": {
+          "default": "",
+          "type": "string"
+        },
+        "^(request_id)$": {
+          "default": "",
+          "description": "Envelope.id of the request being completed.",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "completedAt": {
+          "$ref": "#/$defs/google.protobuf.Timestamp.jsonschema.json"
+        },
+        "context": {
+          "$ref": "#/$defs/polyglot.envelope.v1.ExecutionContext.jsonschema.json"
+        },
+        "contractVersion": {
+          "default": "",
+          "type": "string"
+        },
+        "error": {
+          "$ref": "#/$defs/polyglot.errors.v1.Error.jsonschema.json"
+        },
+        "id": {
+          "default": "",
+          "description": "UUIDv7 of this completion message (dedup key on the receiving side).",
+          "type": "string"
+        },
+        "operation": {
+          "default": "",
+          "type": "string"
+        },
+        "requestId": {
+          "default": "",
+          "description": "Envelope.id of the request being completed.",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/google.protobuf.Any.jsonschema.json"
+        }
+      },
+      "title": "Completion",
+      "type": "object"
+    },
+    "polyglot.envelope.v1.ExecutionContext.jsonschema.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Immutable per-invocation metadata.\n On HTTP/gRPC it travels as headers/metadata; in queues inside Envelope.",
+      "patternProperties": {
+        "^(actor_token)$": {
+          "default": "",
+          "description": "Short-lived signed token carrying actor and authorization claims.\n Claims are never trusted from plain fields.",
+          "type": "string"
+        },
+        "^(caller_service)$": {
+          "default": "",
+          "description": "Identity of the calling service (authenticated by mTLS/service token, not by this field).",
+          "type": "string"
+        },
+        "^(causation_id)$": {
+          "default": "",
+          "description": "Id of the message/invocation that caused this one (async workflows).",
+          "type": "string"
+        },
+        "^(correlation_id)$": {
+          "default": "",
+          "type": "string"
+        },
+        "^(idempotency_key)$": {
+          "default": "",
+          "type": "string"
+        },
+        "^(tenant_id)$": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "actorToken": {
+          "default": "",
+          "description": "Short-lived signed token carrying actor and authorization claims.\n Claims are never trusted from plain fields.",
+          "type": "string"
+        },
+        "callerService": {
+          "default": "",
+          "description": "Identity of the calling service (authenticated by mTLS/service token, not by this field).",
+          "type": "string"
+        },
+        "causationId": {
+          "default": "",
+          "description": "Id of the message/invocation that caused this one (async workflows).",
+          "type": "string"
+        },
+        "correlationId": {
+          "default": "",
+          "type": "string"
+        },
+        "deadline": {
+          "$ref": "#/$defs/google.protobuf.Timestamp.jsonschema.json"
+        },
+        "idempotencyKey": {
+          "default": "",
+          "type": "string"
+        },
+        "locale": {
+          "default": "",
+          "type": "string"
+        },
+        "tenantId": {
+          "default": "",
+          "type": "string"
+        },
+        "timezone": {
+          "default": "",
+          "type": "string"
+        },
+        "traceparent": {
+          "default": "",
+          "description": "W3C trace context header value.",
+          "type": "string"
+        }
+      },
+      "title": "Execution Context",
+      "type": "object"
+    },
+    "polyglot.errors.v1.Error.jsonschema.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "pattern": "^CODE_UNSPECIFIED$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "CODE_CANCELLED",
+                "CODE_UNKNOWN",
+                "CODE_INVALID_ARGUMENT",
+                "CODE_DEADLINE_EXCEEDED",
+                "CODE_NOT_FOUND",
+                "CODE_ALREADY_EXISTS",
+                "CODE_PERMISSION_DENIED",
+                "CODE_RESOURCE_EXHAUSTED",
+                "CODE_FAILED_PRECONDITION",
+                "CODE_ABORTED",
+                "CODE_OUT_OF_RANGE",
+                "CODE_UNIMPLEMENTED",
+                "CODE_INTERNAL",
+                "CODE_UNAVAILABLE",
+                "CODE_DATA_LOSS",
+                "CODE_UNAUTHENTICATED"
+              ],
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            }
+          ],
+          "default": 0,
+          "title": "Code"
+        },
+        "details": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Structured, non-sensitive details. Compared across runtimes.",
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "message": {
+          "default": "",
+          "description": "Human-readable, not compared, never contains sensitive data.",
+          "type": "string"
+        },
+        "operation": {
+          "default": "",
+          "description": "Operation identity that produced the error.",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Stable domain reason, e.g. \"invoice.already_issued\". Compared across runtimes.",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "description": "Whether the caller may retry (subject to the operation's side-effect class).",
+          "type": "boolean"
+        }
+      },
+      "title": "Error",
+      "type": "object"
+    }
+  },
+  "$id": "polyglot.envelope.v1.Completion.jsonschema.bundle.json",
+  "$ref": "#/$defs/polyglot.envelope.v1.Completion.jsonschema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

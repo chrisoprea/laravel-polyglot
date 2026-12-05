@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+// Language-neutral execution context and asynchronous message envelope.
+// Workers consume this format, never a serialized PHP job.
+package polyglot.envelope.v1;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
+import "polyglot/errors/v1/errors.proto";
+
+option php_metadata_namespace = "Polyglot\\Envelope\\V1\\GPBMetadata";
+option php_namespace = "Polyglot\\Envelope\\V1";
+
+// Immutable per-invocation metadata.
+// On HTTP/gRPC it travels as headers/metadata; in queues inside Envelope.
+message ExecutionContext {
+  string correlation_id = 1;
+  // W3C trace context header value.
+  string traceparent = 2;
+  string tenant_id = 3;
+  // Identity of the calling service (authenticated by mTLS/service token, not by this field).
+  string caller_service = 4;
+  // Short-lived signed token carrying actor and authorization claims.
+  // Claims are never trusted from plain fields.
+  string actor_token = 5;
+  google.protobuf.Timestamp deadline = 6;
+  string idempotency_key = 7;
+  string locale = 8;
+  string timezone = 9;
+  // Id of the message/invocation that caused this one (async workflows).
+  string causation_id = 10;
+}
+
+// Asynchronous operation request.
+message Envelope {
+  // UUIDv7; also the deduplication key for at-least-once delivery.
+  string id = 1;
+  // Operation identity, e.g. "documents.archive.generate".
+  string operation = 2;
+  // Contract package version, e.g. "v1".
+  string contract_version = 3;
+  ExecutionContext context = 4;
+  google.protobuf.Timestamp created_at = 5;
+  // Bounded retries; the consumer stops after this many attempts.
+  uint32 max_attempts = 6;
+  // Operation input message.
+  google.protobuf.Any payload = 7;
+}
+
+// Outcome of an asynchronous operation, reported back to the caller.
+message Completion {
+  // UUIDv7 of this completion message (dedup key on the receiving side).
+  string id = 1;
+  // Envelope.id of the request being completed.
+  string request_id = 2;
+  string operation = 3;
+  string contract_version = 4;
+  ExecutionContext context = 5;
+  google.protobuf.Timestamp completed_at = 6;
+  oneof outcome {
+    google.protobuf.Any result = 7;
+    polyglot.errors.v1.Error error = 8;
+  }
+}

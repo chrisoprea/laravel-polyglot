@@ -1,0 +1,22 @@
+{
+  "$defs": {
+    "identity.user.v1.FindRequest.schema.strict.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "user_id": {
+          "description": "Required, 1..64 characters. Violations fail with\n CODE_INVALID_ARGUMENT / reason \"request.invalid\" (verified by contract tests).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id"
+      ],
+      "title": "Find Request",
+      "type": "object"
+    }
+  },
+  "$id": "identity.user.v1.FindRequest.schema.strict.bundle.json",
+  "$ref": "#/$defs/identity.user.v1.FindRequest.schema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

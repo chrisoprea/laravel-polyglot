@@ -1,0 +1,38 @@
+{
+  "$id": "identity.user.v1.ExportResponse.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^(userId)$": {
+      "default": "",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "location": {
+      "default": "",
+      "description": "Where the export was written: \"exports/\u003cuser_id\u003e.csv\".",
+      "type": "string"
+    },
+    "size": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "pattern": "^[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Bytes written. The file is one CSV line: \"\u003cid\u003e,\u003cemail\u003e,\u003cname\u003e\" plus a newline."
+    },
+    "user_id": {
+      "default": "",
+      "type": "string"
+    }
+  },
+  "title": "Export Response",
+  "type": "object"
+}

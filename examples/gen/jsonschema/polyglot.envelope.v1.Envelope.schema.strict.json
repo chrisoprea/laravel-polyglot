@@ -1,0 +1,44 @@
+{
+  "$id": "polyglot.envelope.v1.Envelope.schema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Asynchronous operation request.",
+  "properties": {
+    "context": {
+      "$ref": "polyglot.envelope.v1.ExecutionContext.schema.strict.json"
+    },
+    "contract_version": {
+      "description": "Contract package version, e.g. \"v1\".",
+      "type": "string"
+    },
+    "created_at": {
+      "$ref": "google.protobuf.Timestamp.schema.strict.json"
+    },
+    "id": {
+      "description": "UUIDv7; also the deduplication key for at-least-once delivery.",
+      "type": "string"
+    },
+    "max_attempts": {
+      "description": "Bounded retries; the consumer stops after this many attempts.",
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "operation": {
+      "description": "Operation identity, e.g. \"documents.archive.generate\".",
+      "type": "string"
+    },
+    "payload": {
+      "$ref": "google.protobuf.Any.schema.strict.json",
+      "description": "Operation input message."
+    }
+  },
+  "required": [
+    "id",
+    "operation",
+    "contract_version",
+    "max_attempts"
+  ],
+  "title": "Envelope",
+  "type": "object"
+}

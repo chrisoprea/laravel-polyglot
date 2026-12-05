@@ -1,0 +1,32 @@
+{
+  "$defs": {
+    "identity.user.v1.ExportResponse.jsonschema.strict.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "description": "Where the export was written: \"exports/\u003cuser_id\u003e.csv\".",
+          "type": "string"
+        },
+        "size": {
+          "description": "Bytes written. The file is one CSV line: \"\u003cid\u003e,\u003cemail\u003e,\u003cname\u003e\" plus a newline.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "userId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "userId",
+        "location",
+        "size"
+      ],
+      "title": "Export Response",
+      "type": "object"
+    }
+  },
+  "$id": "identity.user.v1.ExportResponse.jsonschema.strict.bundle.json",
+  "$ref": "#/$defs/identity.user.v1.ExportResponse.jsonschema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

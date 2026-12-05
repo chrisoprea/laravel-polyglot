@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package identity.user.v1;
+
+import "google/protobuf/timestamp.proto";
+import "polyglot/options/v1/options.proto";
+
+service UserService {
+  rpc Find(FindRequest) returns (FindResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (polyglot.options.v1.operation) = {
+      id: "identity.user.find"
+      mode: EXECUTION_MODE_SYNC
+      side_effects: SIDE_EFFECTS_NONE
+      shadow_safe: true
+      default_timeout_ms: 2000
+      required_scopes: "identity.user.read"
+      max_request_bytes: 4096
+      compare: [
+        {
+          path: "user.updated_at"
+          ignore: true
+        }
+      ]
+    };
+  }
+
+  rpc Export(ExportRequest) returns (ExportResponse) {
+    option idempotency_level = IDEMPOTENT;
+    option (polyglot.options.v1.operation) = {
+      id: "identity.user.export"
+      mode: EXECUTION_MODE_ASYNC
+      side_effects: SIDE_EFFECTS_IDEMPOTENT
+      default_timeout_ms: 60000
+      required_scopes: "identity.user.export"
+      max_request_bytes: 4096
+    };
+  }
+}
+
+message FindRequest {
+  // Required, 1..64 characters. Violations fail with
+  // CODE_INVALID_ARGUMENT / reason "request.invalid" (verified by contract tests).
+  string user_id = 1;
+}
+
+message FindResponse {
+  User user = 1;
+}
+
+message User {
+  string id = 1;
+  string email = 2;
+  string name = 3;
+  // Empty when the user has no verified email.
+  google.protobuf.Timestamp email_verified_at = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message ExportRequest {
+  // Same rules as FindRequest.user_id; unknown users fail with
+  // CODE_NOT_FOUND / reason "user.not_found".
+  string user_id = 1;
+}
+
+message ExportResponse {
+  string user_id = 1;
+  // Where the export was written: "exports/<user_id>.csv".
+  string location = 2;
+  // Bytes written. The file is one CSV line: "<id>,<email>,<name>" plus a newline.
+  uint64 size = 3;
+}

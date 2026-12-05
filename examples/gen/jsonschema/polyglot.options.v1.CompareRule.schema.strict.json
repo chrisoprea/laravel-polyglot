@@ -1,0 +1,41 @@
+{
+  "$id": "polyglot.options.v1.CompareRule.schema.strict.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Comparison rule for a field during shadow and compatibility verification.",
+  "properties": {
+    "ignore": {
+      "description": "Volatile field: ignore entirely (timestamps, generated ids).",
+      "type": "boolean"
+    },
+    "path": {
+      "description": "protojson field path, e.g. \"user.created_at\".",
+      "type": "string"
+    },
+    "tolerance": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "enum": [
+            "Infinity",
+            "-Infinity",
+            "NaN"
+          ],
+          "type": "string"
+        }
+      ],
+      "description": "Numeric tolerance (absolute)."
+    },
+    "unordered": {
+      "description": "Repeated field whose order is not contractually relevant.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "Compare Rule",
+  "type": "object"
+}

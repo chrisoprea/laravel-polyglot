@@ -1,0 +1,184 @@
+{
+  "$id": "polyglot.options.v1.OperationOptions.jsonschema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^(default_timeout_ms)$": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "pattern": "^[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Default deadline when the caller provides none."
+    },
+    "^(max_request_bytes)$": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "pattern": "^[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Maximum serialized request size accepted by any implementation."
+    },
+    "^(required_scopes)$": {
+      "description": "Authorization scope required at the operation boundary.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "^(requires_idempotency_key)$": {
+      "default": false,
+      "description": "Caller must supply an idempotency key.",
+      "type": "boolean"
+    },
+    "^(shadow_safe)$": {
+      "default": false,
+      "description": "Explicit opt-in; only meaningful with SIDE_EFFECTS_NONE or an isolated shadow target.",
+      "type": "boolean"
+    },
+    "^(side_effects)$": {
+      "anyOf": [
+        {
+          "pattern": "^SIDE_EFFECTS_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "SIDE_EFFECTS_NONE",
+            "SIDE_EFFECTS_IDEMPOTENT",
+            "SIDE_EFFECTS_NON_IDEMPOTENT"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Side Effects"
+    }
+  },
+  "properties": {
+    "compare": {
+      "items": {
+        "$ref": "polyglot.options.v1.CompareRule.jsonschema.json"
+      },
+      "type": "array"
+    },
+    "defaultTimeoutMs": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "pattern": "^[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Default deadline when the caller provides none."
+    },
+    "id": {
+      "default": "",
+      "description": "Stable, language-neutral identity: \"\u003cdomain\u003e.\u003cservice\u003e.\u003caction\u003e\".\n Must not encode runtime, host or transport.",
+      "type": "string"
+    },
+    "maxRequestBytes": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "pattern": "^[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Maximum serialized request size accepted by any implementation."
+    },
+    "mode": {
+      "anyOf": [
+        {
+          "pattern": "^EXECUTION_MODE_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "EXECUTION_MODE_SYNC",
+            "EXECUTION_MODE_ASYNC"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Execution Mode"
+    },
+    "requiredScopes": {
+      "description": "Authorization scope required at the operation boundary.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "requiresIdempotencyKey": {
+      "default": false,
+      "description": "Caller must supply an idempotency key.",
+      "type": "boolean"
+    },
+    "shadowSafe": {
+      "default": false,
+      "description": "Explicit opt-in; only meaningful with SIDE_EFFECTS_NONE or an isolated shadow target.",
+      "type": "boolean"
+    },
+    "sideEffects": {
+      "anyOf": [
+        {
+          "pattern": "^SIDE_EFFECTS_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "SIDE_EFFECTS_NONE",
+            "SIDE_EFFECTS_IDEMPOTENT",
+            "SIDE_EFFECTS_NON_IDEMPOTENT"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Side Effects"
+    }
+  },
+  "title": "Operation Options",
+  "type": "object"
+}

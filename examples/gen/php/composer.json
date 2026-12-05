@@ -1,0 +1,20 @@
+{
+    "name": "example/contracts",
+    "description": "Generated from the contracts, do not edit.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "google/protobuf": "^4.29"
+    },
+    "autoload": {
+        "psr-4": {
+            "": ""
+        }
+    },
+    "extra": {
+        "polyglot": {
+            "php-namespace-prefix": "Polyglot\\Contracts"
+        }
+    }
+}

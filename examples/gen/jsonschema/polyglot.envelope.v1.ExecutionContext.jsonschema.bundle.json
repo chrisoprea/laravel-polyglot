@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "google.protobuf.Timestamp.jsonschema.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "polyglot.envelope.v1.ExecutionContext.jsonschema.json": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Immutable per-invocation metadata.\n On HTTP/gRPC it travels as headers/metadata; in queues inside Envelope.",
+      "patternProperties": {
+        "^(actor_token)$": {
+          "default": "",
+          "description": "Short-lived signed token carrying actor and authorization claims.\n Claims are never trusted from plain fields.",
+          "type": "string"
+        },
+        "^(caller_service)$": {
+          "default": "",
+          "description": "Identity of the calling service (authenticated by mTLS/service token, not by this field).",
+          "type": "string"
+        },
+        "^(causation_id)$": {
+          "default": "",
+          "description": "Id of the message/invocation that caused this one (async workflows).",
+          "type": "string"
+        },
+        "^(correlation_id)$": {
+          "default": "",
+          "type": "string"
+        },
+        "^(idempotency_key)$": {
+          "default": "",
+          "type": "string"
+        },
+        "^(tenant_id)$": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "actorToken": {
+          "default": "",
+          "description": "Short-lived signed token carrying actor and authorization claims.\n Claims are never trusted from plain fields.",
+          "type": "string"
+        },
+        "callerService": {
+          "default": "",
+          "description": "Identity of the calling service (authenticated by mTLS/service token, not by this field).",
+          "type": "string"
+        },
+        "causationId": {
+          "default": "",
+          "description": "Id of the message/invocation that caused this one (async workflows).",
+          "type": "string"
+        },
+        "correlationId": {
+          "default": "",
+          "type": "string"
+        },
+        "deadline": {
+          "$ref": "#/$defs/google.protobuf.Timestamp.jsonschema.json"
+        },
+        "idempotencyKey": {
+          "default": "",
+          "type": "string"
+        },
+        "locale": {
+          "default": "",
+          "type": "string"
+        },
+        "tenantId": {
+          "default": "",
+          "type": "string"
+        },
+        "timezone": {
+          "default": "",
+          "type": "string"
+        },
+        "traceparent": {
+          "default": "",
+          "description": "W3C trace context header value.",
+          "type": "string"
+        }
+      },
+      "title": "Execution Context",
+      "type": "object"
+    }
+  },
+  "$id": "polyglot.envelope.v1.ExecutionContext.jsonschema.bundle.json",
+  "$ref": "#/$defs/polyglot.envelope.v1.ExecutionContext.jsonschema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

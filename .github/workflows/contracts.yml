@@ -1,0 +1,49 @@
+name: Contracts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  BUF_VERSION: 1.50.0
+
+jobs:
+  contracts:
+    name: Lint, breaking changes and generated code
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install buf
+        run: |
+          curl -sSfL "https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/buf-Linux-x86_64" -o /usr/local/bin/buf
+          chmod +x /usr/local/bin/buf
+
+      - name: Lint and regenerate
+        if: github.event_name != 'pull_request'
+        run: scripts/contracts.sh
+
+      - name: Lint, check breaking changes and regenerate
+        if: github.event_name == 'pull_request'
+        run: BREAKING_AGAINST=".git#ref=origin/${{ github.base_ref }}" scripts/contracts.sh breaking
+
+      - name: Ensure the generated code is up to date
+        run: |
+          git add --all --intent-to-add generated examples/gen
+          git diff --exit-code --stat -- generated examples/gen || (echo "::error::Generated code is out of date. Run scripts/contracts.sh and commit the result." && exit 1)
+
+  generated:
+    name: Generated code builds on its own
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: scripts/verify-gen.sh
